@@ -31,3 +31,6 @@ models/
 .DS_Store
 .idea/
 .vscode/
+
+# Local Word documentation (not published)
+docs/word/
