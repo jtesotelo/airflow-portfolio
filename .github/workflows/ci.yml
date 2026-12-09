@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AIRFLOW_VERSION: "3.4.0"     # keep in step with the image in docker-compose.yaml
+  PYTHON_VERSION: "3.12"
+  AIRFLOW_HOME: ${{ github.workspace }}/.airflow
+  AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+
+jobs:
+  test:
+    name: DAG integrity + unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install Airflow (official constraints) and pytest
+        run: |
+          pip install "apache-airflow==${AIRFLOW_VERSION}" pytest \
+            --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_VERSION}.txt"
+
+      - name: Init Airflow metadata DB
+        run: airflow db migrate
+
+      - name: Run tests
+        run: pytest -v

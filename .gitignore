@@ -1,0 +1,33 @@
+# Airflow runtime
+logs/
+airflow.db
+airflow.cfg
+webserver_config.py
+standalone_admin_password.txt
+
+# Local environment and secrets
+.env
+*.pem
+*.key
+credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data and models: only small synthetic samples are committed
+data/*
+!data/sample/
+*.parquet
+*.pkl
+*.joblib
+models/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
